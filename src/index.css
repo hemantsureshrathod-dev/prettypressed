@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ink: #2B2B2B;
+    --color-cream: #FBF1EC;
+    --color-rose: #E8C4C4;
+    --color-burgundy: #7A1F3D;
+    --color-burgundy-deep: #4A1226;
+    --color-gold: #C9A227;
+    --color-aubergine-black: #1A0E12;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased selection:bg-rose selection:text-burgundy-deep;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-burgundy-deep;
+  }
+}
+
+/* Custom Scrollbar to fit aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-burgundy);
+}
+
+/* Base custom interactive focus ring helper */
+*:focus-visible {
+  @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-cream;
+}
